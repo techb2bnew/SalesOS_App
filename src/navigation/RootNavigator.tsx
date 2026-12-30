@@ -56,7 +56,6 @@ import { ResumesScreen } from '../screens/ResumesScreen';
 import { ScanScreen } from '../screens/ScanScreen';
 import { TenderScreen, TendersScreen } from '../screens/TendersScreen';
 import { colors, fonts } from '../theme';
-import { navigationRef, openWaiting } from './openNotification';
 import type { RootStackParamList, TabParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -123,11 +122,7 @@ export function RootNavigator() {
   return (
     // Remounted on login and logout, so one user's filters never reach another.
     <FiltersProvider key={status}>
-      <NavigationContainer
-        ref={navigationRef}
-        theme={theme}
-        onReady={openWaiting}
-      >
+      <NavigationContainer theme={theme}>
         <Stack.Navigator
           screenOptions={{
             headerStyle: { backgroundColor: colors.background },
